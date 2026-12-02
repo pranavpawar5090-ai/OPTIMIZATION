@@ -1,30 +1,39 @@
 # VOLTEX AI — Load Optimizer Page
+# VOLTEX AI — Load Optimizer Page
+
 import streamlit as st
 import pandas as pd
-import numpy as np
 import plotly.graph_objects as go
 import joblib
 import json
-import shap
-import matplotlib.pyplot as plt
+from pathlib import Path
+# Project directory
+BASE_DIR = Path(__file__).resolve().parents[2]
+MODEL_DIR = BASE_DIR / "data" / "models"
+DATA_DIR = BASE_DIR / "data" / "processed"
+
+
+@st.cache_resource
+def load_models():
+    rf = joblib.load(MODEL_DIR / "load_optimizer.pkl")
+    gb = joblib.load(MODEL_DIR / "fuel_estimator.pkl")
+    scaler = joblib.load(MODEL_DIR / "scaler.pkl")
+
+    le_vehicle = joblib.load(MODEL_DIR / "le_vehicle.pkl")
+    le_road = joblib.load(MODEL_DIR / "le_road.pkl")
+    le_fuel = joblib.load(MODEL_DIR / "le_fuel.pkl")
+
+    with open(DATA_DIR / "feature_cols.json", encoding="utf-8") as f:
+        feature_cols = json.load(f)
+
+    return rf, gb, scaler, le_vehicle, le_road, le_fuel, feature_cols
 
 def show():
     st.title("🔧 VOLTEX AI — Load Optimizer")
     st.markdown("Enter your vehicle details below and let AI optimize your load distribution!")
     st.markdown("---")
 
-    # Load models
-    @st.cache_resource
-    def load_models():
-        rf  = joblib.load('data/models/load_optimizer.pkl')
-        gb  = joblib.load('data/models/fuel_estimator.pkl')
-        scaler     = joblib.load('data/models/scaler.pkl')
-        le_vehicle = joblib.load('data/models/le_vehicle.pkl')
-        le_road    = joblib.load('data/models/le_road.pkl')
-        le_fuel    = joblib.load('data/models/le_fuel.pkl')
-        with open('data/processed/feature_cols.json') as f:
-            feature_cols = json.load(f)
-        return rf, gb, scaler, le_vehicle, le_road, le_fuel, feature_cols
+    
 
     rf, gb, scaler, le_vehicle, le_road, le_fuel, feature_cols = load_models()
 
@@ -166,6 +175,8 @@ def show():
         st.markdown("*Why did the AI make this prediction?*")
 
         with st.spinner("Calculating AI explanation..."):
+            import shap
+
             explainer = shap.TreeExplainer(rf)
             shap_vals = explainer.shap_values(features_scaled)
 
