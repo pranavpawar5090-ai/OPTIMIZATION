@@ -33,10 +33,17 @@ elif page == "🔧 Load Optimizer":
     exec(open("app/pages/load_optimizer.py", encoding="utf-8").read())
     show()
 
+
 elif page == "📊 Route Analyzer":
-    st.title("📊 Route Analyzer")
-    st.info("Coming in Phase 8!")
+    exec(open(
+        "app/pages/route_analyzer.py",
+        encoding="utf-8"
+    ).read())
+    show()
 
 elif page == "📋 Reports":
-    st.title("📋 Reports")
-    st.info("Coming in Phase 8!")
+    exec(open(
+        "app/pages/reports.py",
+        encoding="utf-8"
+    ).read())
+    show()
