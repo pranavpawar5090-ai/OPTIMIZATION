@@ -7,8 +7,13 @@ import plotly.graph_objects as go
 import joblib
 import json
 from pathlib import Path
-# Project directory
+
+# Project directories
 BASE_DIR = Path(__file__).resolve().parents[2]
+
+MODEL_DIR = BASE_DIR / "data" / "models"
+DATA_DIR = BASE_DIR / "data" / "processed"
+# Project directory
 MODEL_DIR = BASE_DIR / "data" / "models"
 DATA_DIR = BASE_DIR / "data" / "processed"
 

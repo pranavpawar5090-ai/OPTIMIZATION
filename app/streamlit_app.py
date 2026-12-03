@@ -1,4 +1,3 @@
-
 # VOLTEX AI — Main Streamlit App
 
 import streamlit as st
@@ -49,7 +48,7 @@ def load_page(filename):
         st.error(f"Page not found: {filename}")
         return
 
-    namespace = {}
+    namespace = {"__file__": str(page_path)}
 
     code = compile(
         page_path.read_text(encoding="utf-8"),
